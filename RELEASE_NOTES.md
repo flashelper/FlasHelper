@@ -1,6 +1,32 @@
-## FlasHelper v1.0.2f (1.0.2.6)
+## FlasHelper v1.0.3 (1.0.3.0)
 
-[한국어 RELEASE_NOTES](RELEASE_NOTES.ko.md)
+[한국어 RELEASE_NOTES](https://github.com/flashelper-official/FlasHelper/blob/main/RELEASE_NOTES.ko.md)
+
+- **Release Page:** https://github.com/flashelper-official/FlasHelper/releases/tag/v1.0.3
+- **Download (x64 Default):** [FlasHelperV103.zip](https://github.com/flashelper-official/FlasHelper/releases/download/v1.0.3/FlasHelperV103.zip)
+- **Download (x86 Legacy):** [FlasHelperV103_x86.zip](https://github.com/flashelper-official/FlasHelper/releases/download/v1.0.3/FlasHelperV103_x86.zip)
+
+`v1.0.3` introduces a **Visual 3-Panel Window Layout Customizer (36 combinations)**, **System Tray controls & external `.json` macro launching**, **run/input state monitoring**, and **custom Program Title / Task Manager process name synchronization**.
+
+### 🔄 What's New
+
+- **Macro Settings Tray, Marker & Cleanup**:
+  - Implemented **Start Minimized to System Tray** and **Blink Icon & Balloon Notification on Toggle** using a system tray icon with Open/Exit menu and double-click restore.
+  - Wired **Show Start/Stop Color Recognition Markers on Screen** and **Show Start Image Match Result** in Macro Settings, and removed unimplemented IME layout/detection placeholders from the dialog.
+  - Added **Start/Stop Main Helper**, **Toggle Macro Panel Mode**, **Run Individual Macro** (left-upward submenu with `◀` indicator), and **Emergency Stop** to the tray context menu, plus theme-, opacity-, and click-through-aware tray balloon notifications.
+- **Run/Input State Windows & External `.json` Macro Association**:
+  - Updated the **Macro Run State** window to list all steps with live active-step highlighting and a **Clear Log** button, and mirrored injected macro keyboard/mouse inputs live in the **Keyboard/Mouse Input State** window.
+  - Added **Auto-run macro when opening external .json file** (disabled by default) in Advanced Settings, backed by folder-scoped single/multi-instance IPC (`NamedPipe`) and macro JSON schema validation.
+  - Added **Allow multiple program instances (multi-window)** in the main **Advanced Settings** panel (disabled by default to restore/focus the existing window; when enabled, an adjacent **Prompt on duplicate launch** option lets users choose between a confirmation dialog or immediate multi-window launch).
+- **Custom Program Title & Task Manager Process Name Sync**:
+  - Fixed `MacroPanelSettings.Load()` so custom titles starting with `FlasHelperV...` (e.g., `FlasHelperV102ffeg`) are preserved instead of being reset to the default version name, and synced the window title immediately on startup.
+  - Updated `ProcessAliasLauncher` to create an independent alias executable copy and patch its PE `FileDescription` resource so both the **Processes** and **Details** tabs in Windows Task Manager display the custom program name while keeping `ProductName` intact for stale alias cleanup.
+- **Visual 3-Panel Layout Customizer & Responsive Window Sizing**:
+  - Added 8 layout presets plus an interactive **Customize Layout...** dialog (`6` split structures × `3` swappable panels = `36` combinations) with click-to-swap / drag-and-drop preview and individual **Show Settings** / **Show Slots** toggles.
+  - Preserved user-resized window dimensions via delta-based sizing when toggling panels, expanding/collapsing the `Hotkey` column, or folding Settings sections, and saved/restored layout presets alongside **Save/Load Window Pos**.
+  - Added automatic **Default Size** recovery buttons in the title bar (`↺`) and bottom of the Slot panel when the main Settings panel is hidden, plus a **Default Size** action in the system tray menu.
+
+## FlasHelper v1.0.2f (1.0.2.6)
 
 `v1.0.2f` adds a **Stopwatch OSD**, **Find & Replace / Replace All in the Macro Editor**, and a **searchable Help Guide**, along with **execution stability, safety, and 15-language localization improvements**.
 
