@@ -1,17 +1,17 @@
-# FlasHelper (V103)
-
+# FlasHelper (V103c)
 [한국어 README](https://github.com/flashelper-official/FlasHelper/blob/main/README.ko.md)
 
-- **Official Organization:** https://github.com/flashelper-official/FlasHelper/
-- **Release Archive:** [FlasHelperV103.zip](https://github.com/flashelper-official/FlasHelper/releases/download/v1.0.3/FlasHelperV103.zip) · [x86 Legacy](https://github.com/flashelper-official/FlasHelper/releases/download/v1.0.3/FlasHelperV103_x86.zip)
+- **Release Page:** [View v1.0.3c Release](https://github.com/flashelper-official/FlasHelper/releases/tag/v1.0.3c)
+- **Download (x64 default):** [FlasHelperV103c.zip](https://github.com/flashelper-official/FlasHelper/releases/download/v1.0.3c/FlasHelperV103c.zip)
+- **Download (x86 secondary):** [FlasHelperV103c_x86.zip](https://github.com/flashelper-official/FlasHelper/releases/download/v1.0.3c/FlasHelperV103c_x86.zip)
 
-A general-purpose Windows automation utility designed to improve productivity for repetitive tasks.
+A general-purpose Windows automation utility designed to improve efficiency on repetitive tasks.
 
-## 🛡️ Security & VirusTotal Verification
+🛡️ Security Verification (VirusTotal)
 
-- **VirusTotal Scan Result:** `Clean (0 detections)` (No security vendors flagged this file as malicious)
-- **SHA-256 (`FlasHelperV103.zip`):** `03d68a64d3fd5b597a3fc10c7307636b96ee7db7d8368437f7b3928643ef6dd2`
-- **VirusTotal Report:** https://www.virustotal.com/gui/file/03d68a64d3fd5b597a3fc10c7307636b96ee7db7d8368437f7b3928643ef6dd2
+- VirusTotal Scan Result: Clean (0 detections — no security vendors flagged this file as malicious)
+- SHA-256 (`FlasHelperV103c.zip`): `5dcbd3e85fb2b47c481d1690f678a71fa81da05998ede3d67ce38e00856f587d`
+- **VirusTotal Report:** [View VirusTotal Report](https://www.virustotal.com/gui/file/5dcbd3e85fb2b47c481d1690f678a71fa81da05998ede3d67ce38e00856f587d)
 - This software includes global hotkey and input automation features, but its safety has been verified by all major antivirus engines.
 
 ## 📋 System Requirements
@@ -40,7 +40,8 @@ A general-purpose Windows automation utility designed to improve productivity fo
 - **Flexible Screen Layout Arrangement**: 8 layout presets and a custom layout editor (36 combinations), per-panel show/hide toggles, and unified window size, position, and layout save/restore
 - **System Tray & External `.json` Integration**: Quick tray controls and balloon notifications, double-clicking `.json` files in File Explorer to launch, per-folder isolation, and multi-window (duplicate instance) control
 - **Real-Time Status Tracking & Process Name Sync**: Real-time monitoring via Execution/Input status windows and Task Manager process name synchronization with custom program titles
-- **Multi-Language Support (15 Languages)**: Korean, English, Japanese, Simplified Chinese, Indonesian, French, Traditional Chinese, German, Spanish, Portuguese (Brazil), Russian, Vietnamese, Turkish, Polish, and Italian
+- **Multi-Language Support (15 Built-in Languages + Custom Languages)**: Korean, English, Japanese, Simplified Chinese, Indonesian, French, Traditional Chinese, German, Spanish, Portuguese (Brazil), Russian, Vietnamese, Turkish, Polish, and Italian
+  - **Adding a Custom Language**: Copy an exported language file (e.g., `Languages/en/en.json`), translate it, and save it as `Languages/{code}.json` or `Languages/{code}/{code}.json` (e.g., `Languages/th.json`) in the same folder as `FlasHelper.exe`. Set `"_lang_name"` inside the JSON to customize its name in the language dropdown. *(Note: RTL languages such as `ar`, `he`, `fa`, and `ur` are excluded.)*
 
 ### 🖼️ Screenshots
 
@@ -52,9 +53,9 @@ A general-purpose Windows automation utility designed to improve productivity fo
 
 <img width="853" height="698" alt="macropaneladd" src="https://github.com/user-attachments/assets/7a0f418b-3ca6-462d-92c4-94edcfe0776c" />
 
-- **Language & Advanced Settings** (Language selection, safety guards & update check)
+- **Language & Advanced Settings** (Safety guards, screen layout & multi-window options, language selection & update check)
 
-<img width="547" height="702" alt="Flashelper" src="https://github.com/user-attachments/assets/ea85207a-dcf5-4827-bcb2-27573524c582" />
+<img width="771" height="700" alt="advanced" src="https://github.com/user-attachments/assets/3c083188-582e-4c46-bede-fc5c2049cb4d" />
 
 ## ⚠️ Notice & Disclaimer
 
