@@ -1,12 +1,81 @@
-## FlasHelper v1.0.3 (1.0.3.0)
+## FlasHelper v1.0.3c (1.0.3.3)
 
 [한국어 RELEASE_NOTES](https://github.com/flashelper-official/FlasHelper/blob/main/RELEASE_NOTES.ko.md)
 
-- **Release Page:** https://github.com/flashelper-official/FlasHelper/releases/tag/v1.0.3
-- **Download (x64 Default):** [FlasHelperV103.zip](https://github.com/flashelper-official/FlasHelper/releases/download/v1.0.3/FlasHelperV103.zip)
-- **Download (x86 Legacy):** [FlasHelperV103_x86.zip](https://github.com/flashelper-official/FlasHelper/releases/download/v1.0.3/FlasHelperV103_x86.zip)
+- **Release Page:** https://github.com/flashelper-official/FlasHelper/releases/tag/v1.0.3c
+- **Download (x64 Default):** [FlasHelperV103c.zip](https://github.com/flashelper-official/FlasHelper/releases/download/v1.0.3c/FlasHelperV103c.zip)
+- **Download (x86 Fallback):** [FlasHelperV103c_x86.zip](https://github.com/flashelper-official/FlasHelper/releases/download/v1.0.3c/FlasHelperV103c_x86.zip)
 
-`v1.0.3` introduces a **Visual 3-Panel Window Layout Customizer (36 combinations)**, **System Tray controls & external `.json` macro launching**, **run/input state monitoring**, and **custom Program Title / Task Manager process name synchronization**.
+`v1.0.3c` introduces a per-macro **Apply Global Random %** option, **Show Click Ring** (applied to both helper slots and macros), **Batch Macro Settings**, and the **Recording Cleanup & Pattern Combiner**, along with **window icon display and pause/resume timing fixes**.
+
+### 🔄 What's New
+
+- **Per-Macro Global Random % Option**:
+  - Added an **Apply Global Random %** checkbox to the macro add/edit dialog and the Macro Editor. Macros with the option on follow the main window's global random-percent setting at runtime, while macros with it off always run with their original timings.
+  - The option is stored together with each macro — in both macro set files and individual macro files — and takes effect per macro. Per-step `±N%` random delays written inside a macro keep working as before regardless of this option.
+  - Existing macros keep their previous behavior until the option is explicitly saved with them: macros run from slots apply the global random percent by default, and macros in the Macro Panel do not apply it by default.
+- **No Input Burst After Pauses**:
+  - When a macro resumes after being paused, waiting on an exclusive section, or waiting for the target window to become active, events that were delayed during the wait no longer fire all at once. The remaining time intervals are preserved, so playback continues at the original pace.
+- **Show Click Ring & Color Picker Added (Helper Slots & Macros)**:
+  - Added a **Show Click Ring** toggle with a side-by-side color picker (swatch and button) to the main **Advanced Settings** popup so you can turn it on or off and choose your preferred color anytime.
+  - When enabled, a brief transparent ring effect appears on screen whenever **helper slots** or **macros** perform a mouse click (Left/Right/Middle/X1/X2), and your chosen color is saved across restarts. The overlay is excluded from screen captures and translated across all 15 supported languages.
+- **Batch Edit for Selected Macros**:
+  - Select 2 or more macros with `Ctrl`/`Shift` and right-click **Batch Edit Selected Macros...** to update their **repeat count** and **3-state random-percent mode** (Follow Global / Custom % / Off) all at once.
+- **Recording Cleanup & Pattern Combiner**:
+  - Use the right-click **Analyze & Combine Patterns...** menu to clean up tiny mouse-movement noise, merge consecutive delays, extract repeated action patterns, and combine them into a new macro without modifying the originals.
+- **Title Bar & Dialog Window Icons**:
+  - Applied the FlasHelper icon across the main window title bar and all child dialogs.
+
+## FlasHelper v1.0.3b (1.0.3.2)
+
+`v1.0.3b` focuses on **Macro Panel (`.mse`), Profile & Slot Sync Stability**, **Macro Editor Localization & Input State Window Recovery**, and **Browser App Mode & External Macro IPC Security Hardening**.
+
+### 🔄 What's New
+
+- **Macro Panel (`.mse`), Profile & Slot Stability Fixes**:
+  - Automatically saves unsaved `.mse` edits before preset/profile switching, loading another `.mse`, window closing, and hotkey exit, while preserving unsaved changes in shared panel mode and marking overwrites as modified.
+  - Preserves edits made right before switching profiles when switching back, and adds save-failure alerts plus full-path tooltips on the `.mse` filename box.
+  - Automatically exports in-memory steps when opening a slot's macro in the Macro Editor if its `.json` file is missing or empty, and live-syncs the slot `Action Mode` dropdown (`Play:<name>`) with `Config\macros\*.json`.
+  - Fixed `Immediate Start` special slots on preset switch so they wait for the target program even when `FlasHelper` currently has focus.
+- **Horizontal Tilt Wheel (`Wheel Left` / `Wheel Right`) Support**:
+  - Added horizontal tilt-wheel (`Wheel Left` / `Wheel Right`) mouse actions across the Macro Panel, Macro Editor, Macro Recorder, and Input State Window.
+- **Macro Editor Localization & Input State Window Recovery**:
+  - Localized `Text` step details (`Text: ...`) in the Macro Editor across non-Korean UI languages.
+  - Centered the Keyboard/Mouse Input State window on the main window, clamped it to the current monitor's work area, and recovered off-screen windows instead of closing them.
+- **Security & Diagnostics Hardening**:
+  - Hardened browser app-mode launches (Edge/Chrome/Whale) by passing arguments safely without string-interpolation injection risks.
+  - Restricted the external `.json` macro pipe to the current Windows user session in addition to the install folder.
+  - Improved internal error diagnostics across automation, condition evaluation, and window handling so unexpected failures are no longer silently ignored.
+
+## FlasHelper v1.0.3a (1.0.3.1)
+
+`v1.0.3a` introduces **Unified Slots (1–24) with Horizontal/Vertical layouts**, **Title Bar (`⊞`) & System Tray Layout Presets (Save / Load / Delete)**, and **Tray Profile/Theme Switching, Separate Macro Panel Duplicate Hotkey Check & `ALT` Beep Fix**, along with **window layout & size-restore stabilization** and **strengthened WPF layout self-test verification**.
+
+### 🔄 What's New
+
+- **Unified Slots (1–24), Horizontal/Vertical Layouts & Balanced 2-Row Mini Mode**:
+  - Unified all **1–24 slots** so any slot can freely use standard, `[Solo]`, or `[Macro]` actions without the legacy 1–6 / 7–12 split.
+  - Added an **Action** popup on the slot header to configure **slot count (1–24)** and **layout direction (Horizontal / Vertical)**, with exact cell-based window delta sizing when expanding/collapsing the `Hotkey` column and automatic down-scaling for hotkey labels on narrow widths.
+  - When more than 12 slots are active, Mini Mode indicators automatically split into two balanced rows (50/50 for even counts, +1 on the top row for odd counts).
+- **Title Bar (`⊞`) & System Tray Layout Presets (Save / Load / Delete)**:
+  - Added a `⊞` button on the title bar and a **Layout Presets** submenu in the system tray to save, load, and delete named layout presets (`layout_presets.json`), preserving window bounds, font scale, 3-panel layout, expander states, slot direction/count, and expanded states.
+- **Tray Profile/Theme Switching, Separate Macro Panel Duplicate Check & `ALT` Beep Fix**:
+  - Added **Switch Profile** and **Switch Theme** submenus to the system tray right-click menu with active-item checkmarks.
+  - Added **Check Macro Panel Duplicate Hotkeys** inside Macro Panel Settings: when disabled, overlapping macro start hotkeys run simultaneously without a warning popup; when enabled, warnings and simultaneous-execution blocking apply (while Macro Panel ↔ Helper slot conflicts follow **Duplicate Hotkey Check** in Advanced Settings).
+  - Suppressed Windows default system beeps (`WM_SYSCHAR`/`WM_MENUCHAR`) when switching presets or triggering `ALT`-combo hotkeys such as `ALT+1` and `ALT+2`.
+- **Window Layout & Size Restore Stabilization**:
+  - Prevented leaving the primary monitor work area (`WorkArea`) on preset switch, reset, and section-height recalculation (preserving multi-monitor placement)
+  - Prevented unnecessary small scrollbars on the Main panel in `Vertical3` layouts
+  - Fixed state-cache (`_stateHeightCache`) restore so a user-shrunk baseline height is no longer forced back to the default height
+  - Adjusted `MinHeight` so it no longer blocks shrinking in the `Main`-only state (all expanders collapsed), and improved `Horizontal3` Main-only height calculation
+  - Fixed forced amplification to `695px` and toggle-order height inconsistencies in `LeftSplit` / `RightSplit` `Slot-tall` layouts at shrunk heights (below `695px`) with collapsed expanders across restart, vertical resize, and mixed `Ctrl+1`/`Ctrl+M` toggles
+- **WPF Layout Self-Test Verification Strengthened (`29/29 PASSED`)**:
+  - All 29 `SelfTestRunner` scenarios passed (real-use cycles, micro-resizes, restart + mixed toggles, English run via `-RunEng`, and partial re-verification via `-FailedOnly`/`-Tests`)
+  - Verification video: [FlasHelper — Automated WPF Layout Self-Test Verification (YouTube)](https://www.youtube.com/watch?v=Z4VKATsPFx4)
+
+## FlasHelper v1.0.3
+
+`v1.0.3` introduces **Macro Settings Tray, Marker & Image Result Integration and Cleanup**, **Run/Input State Window Improvements with External `.json` Macro Association & Multi-Window Support**, **Custom Program Title / Task Manager Process Name Sync**, and a **Visual 3-Panel Window Layout Customizer with Size Preservation/Restore**.
 
 ### 🔄 What's New
 
@@ -19,7 +88,7 @@
   - Added **Auto-run macro when opening external .json file** (disabled by default) in Advanced Settings, backed by folder-scoped single/multi-instance IPC (`NamedPipe`) and macro JSON schema validation.
   - Added **Allow multiple program instances (multi-window)** in the main **Advanced Settings** panel (disabled by default to restore/focus the existing window; when enabled, an adjacent **Prompt on duplicate launch** option lets users choose between a confirmation dialog or immediate multi-window launch).
 - **Custom Program Title & Task Manager Process Name Sync**:
-  - Fixed `MacroPanelSettings.Load()` so custom titles starting with `FlasHelperV...` (e.g., `FlasHelperV102ffeg`) are preserved instead of being reset to the default version name, and synced the window title immediately on startup.
+  - Fixed `MacroPanelSettings.Load()` so custom titles starting with `FlasHelperV...` (e.g., `FlasHelperV102Test`) are preserved instead of being reset to the default version name, and synced the window title immediately on startup.
   - Updated `ProcessAliasLauncher` to create an independent alias executable copy and patch its PE `FileDescription` resource so both the **Processes** and **Details** tabs in Windows Task Manager display the custom program name while keeping `ProductName` intact for stale alias cleanup.
 - **Visual 3-Panel Layout Customizer & Responsive Window Sizing**:
   - Added 8 layout presets plus an interactive **Customize Layout...** dialog (`6` split structures × `3` swappable panels = `36` combinations) with click-to-swap / drag-and-drop preview and individual **Show Settings** / **Show Slots** toggles.
