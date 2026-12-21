@@ -1,17 +1,18 @@
-# FlasHelper (V103)
+# FlasHelper (V103c)
 
 [English README](https://github.com/flashelper-official/FlasHelper/blob/main/README.md)
 
-- **Official Organization:** https://github.com/flashelper-official/FlasHelper/
-- **Release Archive:** [FlasHelperV103.zip](https://github.com/flashelper-official/FlasHelper/releases/download/v1.0.3/FlasHelperV103.zip) · [x86 보조](https://github.com/flashelper-official/FlasHelper/releases/download/v1.0.3/FlasHelperV103_x86.zip)
+- **릴리스 페이지:** [v1.0.3c 릴리스 보기](https://github.com/flashelper-official/FlasHelper/releases/tag/v1.0.3c)
+- **다운로드 (x64 기본):** [FlasHelperV103c.zip](https://github.com/flashelper-official/FlasHelper/releases/download/v1.0.3c/FlasHelperV103c.zip)
+- **다운로드 (x86 보조):** [FlasHelperV103c_x86.zip](https://github.com/flashelper-official/FlasHelper/releases/download/v1.0.3c/FlasHelperV103c_x86.zip)
 
 단순 반복 작업의 효율을 높이기 위한 범용 Windows 업무 자동화 유틸리티입니다.
 
-## 🛡️ 보안 검증 (VirusTotal)
+🛡️ 보안 검증 (VirusTotal)
 
-- **VirusTotal Scan Result:** `Clean (0 detections)` (No security vendors flagged this file as malicious)
-- **SHA-256 (`FlasHelperV103.zip`):** `03d68a64d3fd5b597a3fc10c7307636b96ee7db7d8368437f7b3928643ef6dd2`
-- **VirusTotal Report:** https://www.virustotal.com/gui/file/03d68a64d3fd5b597a3fc10c7307636b96ee7db7d8368437f7b3928643ef6dd2
+- VirusTotal Scan Result: Clean (0 detections — 악성으로 분류한 보안 업체 없음)
+- SHA-256 (`FlasHelperV103c.zip`): `5dcbd3e85fb2b47c481d1690f678a71fa81da05998ede3d67ce38e00856f587d`
+- **바이러스토탈 리포트:** [바이러스토탈 리포트 보기](https://www.virustotal.com/gui/file/5dcbd3e85fb2b47c481d1690f678a71fa81da05998ede3d67ce38e00856f587d)
 - 본 소프트웨어는 전역 단축키 및 입력 자동화 기능을 포함하고 있으나, 모든 주요 백신 엔진에서 안전성을 검증받았습니다.
 
 ## 📋 필수 실행 환경
@@ -40,7 +41,8 @@
 - **유연한 화면 레이아웃 배치**: 8종 프리셋 및 직접 배치 편집기(36종 조합), 패널별 표시/숨김, 창 크기·위치 동반 저장/복원
 - **시스템 트레이 및 외부 `.json` 연동**: 트레이 빠른 제어·알림 말풍선, 탐색기 `.json` 더블클릭 실행, 폴더별 격리 및 다중 창(중복 실행) 제어
 - **실시간 상태 추적 및 프로세스명 동기화**: 실행/입력 상태 창 실시간 모니터링, 사용자 지정 프로그램명 작업 관리자 반영
-- **다국어 지원(15개 언어)**: 한국어, 영어, 일본어, 중국어 간체, 인도네시아어, 프랑스어, 중국어 번체, 독일어, 스페인어, 포르투갈어(브라질), 러시아어, 베트남어, 튀르키예어, 폴란드어, 이탈리아어
+- **다국어 지원(기본 15개 언어 + 사용자 정의 언어 확장)**: 한국어, 영어, 일본어, 중국어 간체, 인도네시아어, 프랑스어, 중국어 번체, 독일어, 스페인어, 포르투갈어(브라질), 러시아어, 베트남어, 튀르키예어, 폴란드어, 이탈리아어
+  - **미지원 언어 직접 추가 방법**: `FlasHelper.exe`와 같은 폴더의 `Languages` 경로에서 기존 언어 파일(예: `Languages/en/en.json`)을 복사해 번역한 뒤 `Languages/{언어코드}.json` 또는 `Languages/{언어코드}/{언어코드}.json`(예: `Languages/th.json`)으로 저장하면 언어 목록에 자동 등록됩니다. JSON 내부에 `"_lang_name"` 키를 넣으면 드롭다운 표시 이름도 지정할 수 있습니다. *(아랍어·히브리어 등 RTL 언어 제외)*
 
 ### 🖼️ 화면 예시
 
@@ -52,9 +54,9 @@
 
 <img width="853" height="698" alt="macropaneladd" src="https://github.com/user-attachments/assets/7a0f418b-3ca6-462d-92c4-94edcfe0776c" />
 
-- **Language & Advanced Settings** (언어 변경, 안전 가드 및 업데이트 확인)
+- **Language & Advanced Settings** (안전 가드, 화면 레이아웃 배치·다중 창 설정, 언어 변경 및 업데이트 확인)
 
-<img width="547" height="702" alt="Flashelper" src="https://github.com/user-attachments/assets/ea85207a-dcf5-4827-bcb2-27573524c582" />
+<img width="771" height="700" alt="advanced" src="https://github.com/user-attachments/assets/3c083188-582e-4c46-bede-fc5c2049cb4d" />
 
 ## ⚠️ 이용 안내 및 면책 조항
 
